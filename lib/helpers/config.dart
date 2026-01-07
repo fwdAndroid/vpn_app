@@ -1,5 +1,5 @@
 class Config {
-  static String get appName => "V2ray VPN";
+  static String get appName => "X9";
   static String get app_pacakage_name => "com.orban.v2ray_vpn";
   //Share App
   static String get hostUrl => 'https://vpnadmin.webinastore.in';

@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 
 // Colors
 
-const primery = Color(0xff1AB86E);
+const primery = Color(0xff020A0D);
 const secondry = Color(0xff333133);
 const tertiary = Color(0xff262626);
 const background = Color(0xff020A0D);

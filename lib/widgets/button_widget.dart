@@ -17,8 +17,8 @@ Widget button({
       padding: const EdgeInsets.symmetric(horizontal: 20),
       margin: const EdgeInsets.symmetric(vertical: 10),
       decoration: BoxDecoration(
-        color: buttonColor ?? primery,
-        border: Border.all(color: borderColor ?? primery),
+        color: Colors.black,
+        border: Border.all(color: Colors.black ?? primery),
         borderRadius: BorderRadius.circular(12),
       ),
       alignment: Alignment.center,

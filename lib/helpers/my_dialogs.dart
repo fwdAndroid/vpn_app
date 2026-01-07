@@ -14,14 +14,21 @@ import 'constants.dart';
 
 class MyDialogs {
   static success({required String msg}) {
-    Get.snackbar('Success', msg,
-        colorText: textPrimery, backgroundColor: Colors.green.withOpacity(.9));
+    Get.snackbar(
+      'Success',
+      msg,
+      colorText: textPrimery,
+      backgroundColor: Colors.green.withOpacity(.9),
+    );
   }
 
   static error({required String msg}) {
-    Get.snackbar('Error', msg,
-        colorText: background,
-        backgroundColor: Colors.redAccent.withOpacity(.9));
+    Get.snackbar(
+      'Error',
+      msg,
+      colorText: background,
+      backgroundColor: Colors.redAccent.withOpacity(.9),
+    );
   }
 
   static info({required String msg}) {
@@ -64,7 +71,8 @@ class MyDialogs {
             actionsPadding: const EdgeInsets.only(right: 14),
             elevation: 0,
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10))),
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+            ),
             content: SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -77,8 +85,10 @@ class MyDialogs {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            Icon(Icons.shopping_cart,
-                                color: Get.theme.colorScheme.onPrimary),
+                            Icon(
+                              Icons.shopping_cart,
+                              color: Get.theme.colorScheme.onPrimary,
+                            ),
                             SizedBox(width: Get.width * 0.03),
                             Text(
                               'subscription'.tr,
@@ -91,10 +101,11 @@ class MyDialogs {
                           ],
                         ),
                         IconButton(
-                            onPressed: () {
-                              Get.back();
-                            },
-                            icon: const Icon(Icons.close))
+                          onPressed: () {
+                            Get.back();
+                          },
+                          icon: const Icon(Icons.close),
+                        ),
                       ],
                     ),
                     SizedBox(height: Get.height * 0.01),
@@ -123,9 +134,11 @@ class MyDialogs {
                       leading: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(10)),
-                            color: CupertinoColors.activeBlue.withOpacity(.1)),
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(10),
+                          ),
+                          color: CupertinoColors.activeBlue.withOpacity(.1),
+                        ),
                         child: const Icon(Icons.block),
                       ),
                       title: Text('no_ads'.tr),
@@ -135,9 +148,11 @@ class MyDialogs {
                       leading: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(10)),
-                            color: CupertinoColors.activeBlue.withOpacity(.1)),
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(10),
+                          ),
+                          color: CupertinoColors.activeBlue.withOpacity(.1),
+                        ),
                         child: const Icon(Icons.rocket_launch),
                       ),
                       title: Text('fast'.tr),
@@ -152,18 +167,19 @@ class MyDialogs {
                         alignment: Alignment.center,
                         height: Get.height * 0.05,
                         decoration: const BoxDecoration(
-                            color: Colors.amber,
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(30))),
+                          color: Colors.amber,
+                          borderRadius: BorderRadius.all(Radius.circular(30)),
+                        ),
                         child: Text(
                           'buy_now'.tr,
                           style: const TextStyle(
-                              color: Colors.black,
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold),
+                            color: Colors.black,
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -194,9 +210,7 @@ class MyDialogs {
             _LinearLoadingIndicator(duration: 30), // Smooth 30-sec progress
           ],
         ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       barrierDismissible: false, // Prevent closing while loading
     );
@@ -220,8 +234,9 @@ class MyDialogs {
       barrierDismissible: false,
       builder: (context) {
         return Dialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: SingleChildScrollView(
@@ -253,7 +268,7 @@ class MyDialogs {
 
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.schedule, color: primery),
+                    leading: Icon(Icons.schedule, color: Colors.black),
                     title: Text(
                       "Connection duration and selected server location",
                       style: TextStyle(fontSize: 13),
@@ -261,7 +276,7 @@ class MyDialogs {
                   ),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.bug_report, color: primery),
+                    leading: Icon(Icons.bug_report, color: Colors.black),
                     title: Text(
                       "App crash logs and error reports",
                       style: TextStyle(fontSize: 13),
@@ -269,7 +284,7 @@ class MyDialogs {
                   ),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.person_outline, color: primery),
+                    leading: Icon(Icons.person_outline, color: Colors.black),
                     title: Text(
                       "Signing up allows you to access your subscription on multiple devices",
                       style: TextStyle(fontSize: 13),
@@ -291,27 +306,31 @@ class MyDialogs {
                   Divider(),
 
                   button(
-                      lable: "Agree",
-                      buttonColor: primery,
-                      borderColor: primery,
-                      textColor: Colors.white,
-                      onTap: () async {
-                        Navigator.pop(context); // Close consent dialog safely
+                    lable: "Agree",
+                    buttonColor: primery,
+                    borderColor: primery,
+                    textColor: Colors.white,
+                    onTap: () async {
+                      Navigator.pop(context); // Close consent dialog safely
 
-                        // Wait for UI to settle before showing next dialog
-                        Future.delayed(const Duration(milliseconds: 300),
-                            () async {
+                      // Wait for UI to settle before showing next dialog
+                      Future.delayed(
+                        const Duration(milliseconds: 300),
+                        () async {
                           await _handleBatteryOptimization(Get.context!);
                           Get.off(const HomeScreen());
-                        });
-                      }),
+                        },
+                      );
+                    },
+                  ),
                   button(
-                      lable: "Disagree",
-                      textColor: Colors.white,
-                      onTap: () {
-                        // Optionally exit app or show limited UI
-                        Get.back(); // Or SystemNavigator.pop()
-                      }),
+                    lable: "Disagree",
+                    textColor: Colors.white,
+                    onTap: () {
+                      // Optionally exit app or show limited UI
+                      Get.back(); // Or SystemNavigator.pop()
+                    },
+                  ),
                 ],
               ),
             ),
@@ -347,8 +366,7 @@ class MyDialogs {
               child: const Text("Open Settings"),
               onPressed: () async {
                 Get.back(); // Close dialog first safely
-                await DisableBatteryOptimization
-                    .showDisableBatteryOptimizationSettings();
+                await DisableBatteryOptimization.showDisableBatteryOptimizationSettings();
               },
             ),
           ],
