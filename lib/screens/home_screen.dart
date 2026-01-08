@@ -240,7 +240,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 title: languageController.translate('terms_&_policy'),
                 onTap: () {
                   Open.browser(
-                    url: Pref.settingsModel.termsCondition.toString(),
+                    url:
+                        "https://sites.google.com/view/x9-vpn-privacy-policy/home",
                   );
                 },
                 icon: MingCuteIcons.mgc_question_line,
@@ -251,7 +252,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   SharePlus.instance.share(
                     ShareParams(
                       text:
-                          "${Pref.settingsModel.share!.replaceAll('\$code', "${Pref.userModel.refferCode}")}",
+                          "Join our Telegram channel: https://t.me/x9vpnChannel",
                       subject: Pref.settingsModel.name,
                     ),
                   );
