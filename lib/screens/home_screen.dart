@@ -325,7 +325,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 onTap: () {
                   Navigator.pop(context);
                   Open.mail(
-                    toAddress: Pref.settingsModel.email.toString(),
+                    toAddress: 'shantkhankk@gmail.com',
                     subject: "${Pref.settingsModel.name} Support",
                   );
                 },

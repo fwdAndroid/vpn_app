@@ -282,14 +282,7 @@ class MyDialogs {
                       style: TextStyle(fontSize: 13),
                     ),
                   ),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.person_outline, color: Colors.black),
-                    title: Text(
-                      "Signing up allows you to access your subscription on multiple devices",
-                      style: TextStyle(fontSize: 13),
-                    ),
-                  ),
+
                   const SizedBox(height: 10),
                   Text(
                     "We do not log your browsing activity or personal identity. This data is used only to maintain and improve the service.",
