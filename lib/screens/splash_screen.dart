@@ -52,7 +52,6 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          background_widget(assets: 'assets/images/0.png', full: true),
           //app logo
           Center(
             child: Image.asset('assets/images/logo.png', width: Get.width / 2),

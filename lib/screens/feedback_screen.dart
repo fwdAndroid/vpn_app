@@ -12,16 +12,6 @@ class FeedbackScreen extends StatefulWidget {
 }
 
 class _FeedbackScreenState extends State<FeedbackScreen> {
-  final List<String> _feedbackOptions = [
-    'App Experience',
-    'Bug or Issue',
-    'Speed/Connection',
-    'VPN Not Working',
-    'Payment/Billing',
-    'Feature Request',
-    'Other',
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,69 +27,51 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   _faqData() => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisAlignment: MainAxisAlignment.center,
+    crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       Container(
-        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'send_feedback'.tr,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            Text(
-              'feed_back_des'.tr,
-              style: TextStyle(color: textSecondry, fontSize: 14),
-            ),
-          ],
-        ),
-      ),
-      Container(
+        alignment: Alignment.center,
         margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
         decoration: BoxDecoration(
           color: secondry,
           borderRadius: BorderRadius.circular(12),
         ),
-        child: ListView.builder(
-          itemCount: _feedbackOptions.length,
-          shrinkWrap: true,
-          physics: BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-          itemBuilder: (ctx, i) {
-            return Column(
-              children: [
-                ListTile(
-                  onTap: () {
-                    // Handle feedback option selection
-                    print('Selected feedback option: ${_feedbackOptions[i]}');
-                    // Navigate to FeedbackDetailScreen
-
-                    Get.to(
-                      () => FeedbackDetailScreen(),
-                      arguments: {
-                        'feedbackTitle': _feedbackOptions[i] == 'Other'
-                            ? ''
-                            : _feedbackOptions[i],
-                      },
-                    );
-                  },
-                  title: Text(
-                    _feedbackOptions[i],
-                    style: TextStyle(color: Colors.white),
-                  ),
-                  trailing: Icon(
-                    MingCuteIcons.mgc_arrow_right_line,
-                    color: iconColor,
-                  ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Icon(MingCuteIcons.mgc_diamond_2_line, size: 40),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(
+                "Send Us Feedback",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold,
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Divider(color: textSecondry, thickness: 0.5),
-                ),
-              ],
-            );
-          },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(
+                "We'd love to hear you thoughts!",
+                style: TextStyle(color: Colors.white, fontSize: 15),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              "You can reach us at!",
+              style: TextStyle(color: Colors.white, fontSize: 15),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(
+                "shantkhankk@gmail.com",
+                style: TextStyle(color: Colors.white, fontSize: 15),
+              ),
+            ),
+          ],
         ),
       ),
     ],

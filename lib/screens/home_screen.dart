@@ -472,14 +472,23 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                           controller.connectToVpn(vpnModel: Pref.vpn);
                         }
                       },
-                      child: Text(
-                        "Tap To Continue",
-                        style: TextStyle(color: Colors.grey, fontSize: 22),
-                      ),
+                      child: Obx(() {
+                        final isConnected =
+                            controller.vpnState.value == VpnEngine.vpnConnected;
+
+                        return Text(
+                          isConnected ? "Connected" : "Tap To Continue",
+                          style: TextStyle(
+                            color: isConnected ? Colors.green : Colors.grey,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        );
+                      }),
                     ),
                   ],
                 ),
-                Spacer(),
+                const SizedBox(height: 14),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -534,6 +543,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                         ],
                       ),
                     ),
+
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 15,
@@ -587,6 +597,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     ),
                   ],
                 ),
+                Spacer(),
+
                 SizedBox(height: Get.height * 0.03),
 
                 SizedBox(height: Get.height * 0.03),
